@@ -2,7 +2,7 @@
  * @name CallTimeCounter
  * @author QWERT, KingGamingYT
  * @description Shows how much time you are in a voice chat.
- * @version 1.0.3
+ * @version 1.0.5
  */ 
 
 const { Webpack, React, Patcher, DOM } = BdApi;
@@ -92,9 +92,9 @@ module.exports = class CallTimeCounter {
     start() {
         DOM.addStyle('voiceTimer', voiceTimerCSS);
         Patcher.before('CallTimeCounter', PanelSubtext, "render", (that, [props], res) => { 
-            if (!props?.onContextMenu) return;
-            props.children[1].props.children = [
-                props.children[1].props.children,
+            if (!props?.onContextMenu || !props.children?.props?.children) return;
+            props.children.props.children = [
+                props.children.props.children,
                 createElement(Timer, { className: "voiceTimer" })
             ]
         })
